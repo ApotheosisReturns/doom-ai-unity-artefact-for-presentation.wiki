@@ -1,304 +1,191 @@
-# Developer Journal - DOOM-Inspired AI Prototype
+# DOOM-Inspired AI Prototype
 
-## Project Overview
+## Developer Journal
 
-This project aims to develop a DOOM-inspired first-person shooter prototype in Unity, focusing on the design and implementation of enemy artificial intelligence systems. The project explores how classic DOOM enemies were structured and adapts those concepts into a modern Unity-based implementation. The primary focus is enemy behaviour, state machines, combat systems, and gameplay feedback.
+This GitHub Wiki documents the research, planning, design decisions, implementation process, technical challenges, testing, and reflections completed throughout the development of a DOOM-inspired AI prototype created in Unity.
 
-
-
-# Sprint 1 (Weeks 1-2)
-## Project Planning and Research
-
-### Sprint Goal
-Research DOOM enemy design and establish the foundation of the prototype.
-
-### Research Undertaken
-The first stage of development focused on researching the technical implementation of enemy behaviours in classic DOOM. Investigation included:
-
-- Finite State Machine (FSM) architectures.
-- DOOM enemy behaviour patterns.
-- Ranged and melee combat systems.
-- Flying enemy mechanics.
-- Hitscan weapon systems.
-- Unity CharacterController implementation.
-
-Research indicated that classic DOOM enemies relied primarily on simple FSMs rather than advanced pathfinding systems. This made them computationally efficient while still creating engaging gameplay.
-
-### Design Decisions
-A modular AI structure was selected to support:
-
-- Melee enemies
-- Ranged enemies
-- Flying enemies
-- Boss enemies
-- Enemy spawning systems
-
-This approach would allow new enemy types to reuse existing systems.
-
-### Development Completed
-
-Implemented:
-
-- GitHub Desktop version control setup.
-- Unity project structure.
-- CharacterController-based player movement system.
-- Camera and mouse-look system.
-- Player health system.
-- Basic game scene for AI testing.
-
-### Learning Outcomes
-During this sprint, I improved my understanding of:
-
-- Unity project organisation.
-- Git and GitHub version control workflows.
-- CharacterController movement systems.
-- FPS camera implementation.
-
-### Challenges Encountered
-The main challenge was configuring Unity's Input System. Initial scripts used Unity's legacy Input Manager, which conflicted with the newer Input System package. The issue was resolved by updating input handling and debugging PlayerInput configurations.
-
-### Sprint Reflection
-The foundational systems were successfully implemented and established a stable platform for enemy AI development.
-
-
-
-# Sprint 2 (Weeks 3-4)
-## Core Combat and Enemy AI
-
-### Sprint Goal
-Develop the game's basic combat systems and first enemy type.
-
-### Development Completed
-
-#### Weapon System
-Implemented a DOOM-inspired hitscan weapon system featuring:
-
-- Instant attack detection using raycasts.
-- Weapon fire cooldowns.
-- Muzzle flash effects.
-- Gunshot audio effects.
-- Enemy hit detection.
-
-#### Enemy AI System
-Implemented the EnemyAI finite state machine consisting of:
-
-- Idle State
-- Chase State
-- Attack State
-- Pain State
-- Dead State
-
-Enemies transition between states based on:
-
-- Distance to player.
-- Line of sight.
-- Combat events.
-
-#### Health and Damage
-Created a shared damage system supporting:
-
-- Player damage.
-- Enemy damage.
-- Death handling.
-- State transitions after damage.
-
-### Learning Outcomes
-This sprint strengthened my understanding of:
-
-- Finite State Machines.
-- State transitions.
-- Raycast-based combat systems.
-- Modular gameplay architecture.
-
-### Challenges Encountered
-Enemy detection initially failed when colliders were attached to child objects. This was solved by using:
-
-GetComponentInParent()
-
-instead of:
-
-GetComponent()
-
-allowing damage and hit detection to function consistently.
-
-### Sprint Reflection
-This sprint established the foundational AI architecture used throughout the remainder of the project.
-
-
-
-# Sprint 3 (Weeks 5-6)
-## Enemy Variants and Combat Expansion
-
-### Sprint Goal
-Increase gameplay variety by introducing new enemy behaviours.
-
-### Development Completed
-
-#### Ranged Enemy
-Implemented a projectile-based enemy featuring:
-
-- Player detection.
-- Attack cooldowns.
-- FirePoint projectile spawning.
-- Projectile trajectory calculations.
-
-#### Projectile System
-Created reusable projectile logic including:
-
-- Movement.
-- Lifetime handling.
-- Collision detection.
-- Damage application.
-
-#### Flying Enemy
-Implemented a flying enemy inspired by the DOOM Cacodemon.
-
-Features included:
-
-- Hovering behaviour.
-- Floating movement.
-- Projectile attacks.
-- Detection range system.
-
-### Research Undertaken
-Research focused on:
-
-- Flying enemy behaviour in classic DOOM.
-- Projectile combat systems.
-- Floating movement design.
-
-### Learning Outcomes
-I learned how to:
-
-- Develop reusable combat systems.
-- Create modular projectile logic.
-- Implement enemy-specific movement behaviours.
-
-### Challenges Encountered
-Flying enemies initially chased the player immediately on spawn. A detection range system was implemented so enemies remain dormant until the player enters range.
-
-### Sprint Reflection
-The addition of ranged and flying enemies significantly expanded gameplay complexity while maintaining code reuse.
-
-
-
-# Sprint 4 (Weeks 7-8)
-## Advanced Enemy Behaviours
-
-### Sprint Goal
-Develop more specialised enemy archetypes.
-
-### Development Completed
-
-#### Damage Feedback Systems
-Implemented:
-
-EnemyFlashRed
-- Visual damage confirmation.
-- Temporary colour changes.
-
-EnemyFlinch
-- Temporary interruption of behaviour.
-- Simulated DOOM-style pain reactions.
-
-#### Lost Soul Charger
-Implemented a specialised enemy with:
-
-- Multiple behavioural states.
-- Charge attacks.
-- Recovery periods.
-- Collision-based damage.
-
-#### Enemy Variants
-Created:
-
-- Fast Lost Soul.
-- Tank Lost Soul.
-- Elite Imp.
-
-These variants demonstrate how gameplay can be expanded without developing entirely new AI systems.
-
-### Learning Outcomes
-This sprint improved my understanding of:
-
-- Coroutines.
-- Temporary state interruption.
-- Behaviour specialisation.
-- Reusable AI architectures.
-
-### Challenges Encountered
-The Lost Soul charge attack initially failed to damage the player correctly after the first collision. This required extensive debugging of Unity trigger events and collision handling.
-
-### Sprint Reflection
-Enemy variety increased substantially while maintaining a manageable codebase.
-
-
-
-# Sprint 5 (Weeks 9-10)
-## Boss Systems and Enemy Spawning
-
-### Sprint Goal
-Implement advanced AI systems and encounter mechanics.
-
-### Development Completed
-
-#### Pain Elemental
-Created a summoner enemy capable of:
-
-- Detecting the player.
-- Spawning Lost Souls.
-- Managing spawn limits.
-- Tracking active minions.
-
-Supporting systems included:
-
-- LostSoulTracker
-- PainElementalSpawner
-
-#### Baron Boss
-Implemented a prototype boss enemy featuring:
-
-- Large health pool.
-- Projectile attacks.
-- Multiple phases.
-- Enrage state.
-
-### Research Undertaken
-Research focused on:
-
-- DOOM Pain Elemental mechanics.
-- DOOM Baron of Hell behaviour.
-- Boss encounter design principles.
-
-### Learning Outcomes
-This sprint improved my understanding of:
-
-- Spawn management systems.
-- Object lifecycle tracking.
-- Boss phase transitions.
-- Multi-agent gameplay systems.
-
-### Challenges Encountered
-Tracking spawned enemies required creating ownership relationships between the Pain Elemental and its spawned Lost Souls. This was solved using the LostSoulTracker system.
-
-### Sprint Reflection
-This sprint introduced the most technically complex AI systems of the project and demonstrated significant growth in gameplay programming skills.
+The project focuses on the recreation and adaptation of classic DOOM enemy behaviours using modern game development practices. Development was conducted using an iterative sprint-based workflow and tracked using GitHub version control.
 
 ---
 
-# Final Project Reflection
+## Project Overview
 
-The completed prototype successfully demonstrates a variety of enemy AI architectures inspired by classic DOOM. Systems implemented include:
+### Project Goal
+
+The goal of this project was to create a playable first-person shooter prototype featuring multiple enemy AI archetypes inspired by classic DOOM enemies.
+
+The prototype explores:
+
+- Finite State Machine (FSM) enemy behaviour
+- Melee enemy AI
+- Ranged enemy AI
+- Flying enemy AI
+- Enemy spawning systems
+- Boss enemy design
+- Damage feedback systems
+- Player combat systems
+- Modular gameplay architecture
+
+---
+
+## Technology Used
+
+### Engine
+- Unity
+
+### Programming Language
+- C#
+
+### Version Control
+- GitHub
+- GitHub Desktop
+
+### Development Methodology
+- Agile-inspired sprint development
+- Iterative prototyping
+- Continuous testing and refinement
+
+---
+
+# Sprint Documentation
+
+## Sprint 1 – Foundation and Core Systems
+
+**Duration:** Weeks 1–2
+
+### Focus Areas
+
+- Unity project setup
+- GitHub repository creation
+- Version control workflow
+- First-person player controller
+- CharacterController movement
+- Camera and mouse-look system
+- Player health system
+- Weapon system
+- Hitscan shooting
+
+### Documentation
+
+➡️ [[Sprint 1 - Foundation and Core Systems]]
+
+---
+
+## Sprint 2 – Enemy AI Development
+
+**Duration:** Weeks 3–4
+
+### Focus Areas
+
+- Enemy AI finite state machine
+- Melee enemies
+- Ranged enemies
+- Projectile system
+- Flying enemies
+- Hit marker system
+- Health and damage systems
+- Enemy flinch system
+- Enemy flash feedback system
+
+### Documentation
+
+➡️ [[Sprint 2 - Enemy AI Development]]
+
+---
+
+## Sprint 3 – Advanced AI and Boss Systems
+
+**Duration:** Weeks 5–6
+
+### Focus Areas
+
+- Lost Soul Charger
+- Fast Lost Soul
+- Tank Lost Soul
+- Elite Imp
+- Pain Elemental
+- Enemy spawning systems
+- Lost Soul tracking systems
+- Baron Boss
+- Boss phase mechanics
+
+### Documentation
+
+➡️ [[Sprint 3 - Advanced AI and Boss Systems]]
+
+---
+
+# Final Reflection
+
+The final reflection summarises the completed systems, technical skills developed, lessons learned, and overall project outcomes.
+
+➡️ [[Final Reflection]]
+
+---
+
+# Project Features
+
+## Player Systems
+
+- First-person movement
+- Mouse-look camera
+- Health system
+- Hitscan weapon system
+
+## Enemy Systems
 
 - Melee AI
 - Ranged AI
 - Flying AI
-- Spawner AI
 - Charger AI
+- Enemy variants
+- Enemy spawning systems
 - Boss AI
-- Health and damage systems
-- Projectile systems
-- Player controller systems
-- Visual feedback systems
 
-The project significantly improved my understanding of AI state machines, gameplay programming, Unity development workflows, and version-controlled game development. The use of GitHub throughout development supported iterative implementation and provided a clear record of progression across each sprint.
+## Combat Systems
+
+- Health management
+- Damage handling
+- Projectile combat
+- Hit markers
+- Muzzle flashes
+- Damage feedback effects
+
+## AI Features
+
+- Finite State Machines
+- Enemy detection
+- Chase behaviour
+- Attack behaviour
+- Flinch reactions
+- Flying movement
+- Summoning mechanics
+- Boss phases
+
+---
+
+# Repository
+
+This repository serves as both a development log and version-controlled project archive documenting the complete implementation process of the prototype.
+
+Each sprint page includes:
+
+- Planned objectives
+- Research conducted
+- Systems implemented
+- Technical challenges encountered
+- Solutions developed
+- Reflection and evaluation
+- Progress demonstration recordings
+
+---
+
+**Author:** [Your Name]
+
+**Project:** DOOM-Inspired AI Prototype
+
+**Engine:** Unity
+
+**Language:** C#
+
+**Version Control:** GitHub
