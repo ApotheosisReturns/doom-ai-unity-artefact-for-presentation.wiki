@@ -4,7 +4,7 @@
 
 This GitHub Wiki documents the research, planning, design decisions, implementation process, technical challenges, testing, and reflections completed throughout the development of a DOOM-inspired AI prototype created in Unity.
 
-The project focuses on the recreation and adaptation of classic DOOM enemy behaviours using modern game development practices. Development was conducted using an iterative sprint-based workflow and tracked using GitHub version control.
+The project focuses on recreating and adapting classic DOOM enemy behaviours using modern game development practices. Development was organised into three two-week sprints and tracked using GitHub version control.
 
 ---
 
@@ -12,7 +12,7 @@ The project focuses on the recreation and adaptation of classic DOOM enemy behav
 
 ### Project Goal
 
-The goal of this project was to create a playable first-person shooter prototype featuring multiple enemy AI archetypes inspired by classic DOOM enemies.
+The goal of this project was to develop a playable first-person shooter prototype featuring multiple enemy AI archetypes inspired by classic DOOM enemies.
 
 The prototype explores:
 
@@ -58,14 +58,12 @@ The prototype explores:
 - Unity project setup
 - GitHub repository creation
 - Version control workflow
-- First-person player controller
 - CharacterController movement
-- Camera and mouse-look system
+- Mouse-look camera system
+- Input System configuration
 - Player health system
-- Weapon system
-- Hitscan shooting
-
-### Documentation
+- Hitscan weapon system
+- Hit detection and combat foundations
 
 ➡️ [[Sprint 1 - Foundation and Core Systems]]
 
@@ -77,17 +75,17 @@ The prototype explores:
 
 ### Focus Areas
 
-- Enemy AI finite state machine
+- Enemy finite state machine
 - Melee enemies
 - Ranged enemies
 - Projectile system
 - Flying enemies
 - Hit marker system
-- Health and damage systems
 - Enemy flinch system
 - Enemy flash feedback system
-
-### Documentation
+- Pain Elemental
+- Lost Soul spawning system
+- Enemy combat balancing
 
 ➡️ [[Sprint 2 - Enemy AI Development]]
 
@@ -103,13 +101,11 @@ The prototype explores:
 - Fast Lost Soul
 - Tank Lost Soul
 - Elite Imp
-- Pain Elemental
-- Enemy spawning systems
-- Lost Soul tracking systems
 - Baron Boss
 - Boss phase mechanics
-
-### Documentation
+- Enemy variations
+- Gameplay balancing
+- Final polish and testing
 
 ➡️ [[Sprint 3 - Advanced AI and Boss Systems]]
 
@@ -123,11 +119,11 @@ The final reflection summarises the completed systems, technical skills develope
 
 ---
 
-# Project Features
+# Completed Systems
 
 ## Player Systems
 
-- First-person movement
+- Character controller
 - Mouse-look camera
 - Health system
 - Hitscan weapon system
@@ -137,7 +133,7 @@ The final reflection summarises the completed systems, technical skills develope
 - Melee AI
 - Ranged AI
 - Flying AI
-- Charger AI
+- Charging AI
 - Enemy variants
 - Enemy spawning systems
 - Boss AI
@@ -149,28 +145,28 @@ The final reflection summarises the completed systems, technical skills develope
 - Projectile combat
 - Hit markers
 - Muzzle flashes
-- Damage feedback effects
+- Enemy damage feedback
 
 ## AI Features
 
 - Finite State Machines
-- Enemy detection
+- Detection systems
 - Chase behaviour
 - Attack behaviour
 - Flinch reactions
 - Flying movement
-- Summoning mechanics
+- Enemy spawning
 - Boss phases
 
 ---
 
-# Repository
+# Repository Purpose
 
-This repository serves as both a development log and version-controlled project archive documenting the complete implementation process of the prototype.
+This repository serves as both a development archive and a project journal documenting the complete implementation of the prototype.
 
 Each sprint page includes:
 
-- Planned objectives
+- Sprint objectives
 - Research conducted
 - Systems implemented
 - Technical challenges encountered
@@ -179,8 +175,6 @@ Each sprint page includes:
 - Progress demonstration recordings
 
 ---
-
-**Author:** [Your Name]
 
 **Project:** DOOM-Inspired AI Prototype
 
