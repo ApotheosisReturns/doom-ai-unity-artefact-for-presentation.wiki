@@ -8,6 +8,6 @@
 - Projectile system
 - Flying enemy movement
 - Enemy damage feedback
-
+- Pain Elemental enemy
 ### Reflection
 The video demonstrates successful implementation of multiple enemy archetypes and combat systems.
